@@ -1,3 +1,4 @@
+
 <?php
 $categoriesParNom = [];
 
@@ -6,58 +7,58 @@ foreach ($categories as $categorie) {
 }
 ?>
 
-<div style="background:#F5EFE6;color:#1F1B16;font-family:'DM Sans',system-ui,sans-serif;line-height:1.5">
+<div class="home-page">
 
     <!-- HERO -->
-    <section style="max-width:1280px;margin:0 auto;padding:48px 40px 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:48px;align-items:center">
+    <section class="home-hero">
 
-        <div style="display:flex;flex-direction:column;gap:28px">
-            <span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#B4472B;font-weight:700">
+        <div class="home-hero-content">
+            <span class="home-eyebrow">
                 Boutique en ligne · Mode femme, homme, enfant
             </span>
 
-            <h1 style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,76px);line-height:1.02;letter-spacing:-.025em">
-                Les détails font <em style="color:#B4472B;font-weight:400">toute la différence.</em>
+            <h1>
+                Les détails font <em>toute la différence.</em>
             </h1>
 
-            <p style="margin:0;font-size:19px;max-width:460px;color:#4A433A">
+            <p class="home-hero-description">
                 Des pièces choisies une à une, des coupes simples et des matières qui durent. Bienvenue chez Hexashop.
             </p>
 
-            <div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">
-                <a href="/produits" style="background:#B4472B;color:#fff;border-radius:999px;padding:16px 32px;font-weight:700;font-size:16px">
+            <div class="home-hero-actions">
+                <a href="/produits" class="home-button-primary">
                     Découvrir la collection
                 </a>
 
-                <a href="#nouveautes" style="font-weight:700;border-bottom:2px solid #1F1B16;padding:6px 0">
+                <a href="#nouveautes" class="home-text-link">
                     Voir les nouveautés
                 </a>
             </div>
         </div>
 
-        <!-- IMAGES DU HERO -->
-        <div style="position:relative;height:640px;min-width:0">
-            <img src="/assets/images/left-banner-image.jpg"
-                 alt="Collection Hexashop"
-                 style="position:absolute;right:0;top:0;width:68%;height:600px;object-fit:cover;border-radius:999px 999px 0 0">
+        <div class="home-hero-images">
+            <img class="home-hero-main-image"
+                 src="/assets/images/left-banner-image.jpg"
+                 alt="Collection Hexashop">
 
-            <img src="/assets/images/baner-right-image-01.jpg"
-                 alt="Collection femme"
-                 style="position:absolute;left:0;bottom:0;width:230px;height:230px;object-fit:cover;border-radius:50%;border:8px solid #F5EFE6">
+            <img class="home-hero-round-image"
+                 src="/assets/images/baner-right-image-01.jpg"
+                 alt="Collection femme">
 
-            <img src="/assets/images/explore-image-01.jpg"
-                 alt="Sac et accessoires"
-                 style="position:absolute;left:6%;top:40px;width:150px;height:190px;object-fit:cover;border-radius:16px">
+            <img class="home-hero-floating-image"
+                 src="/assets/images/explore-image-01.jpg"
+                 alt="Sac et accessoires">
 
-            <div style="position:absolute;right:0;bottom:34px;width:128px;height:128px;border-radius:50%;background:#B4472B;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:19px;line-height:1.15;padding:12px;box-sizing:border-box;transform:rotate(-10deg)">
+            <div class="home-hero-sticker">
                 Nouvelle collection
             </div>
         </div>
+
     </section>
 
     <!-- BANDEAU CATEGORIES -->
-    <div style="background:#4F5B3A;color:#F5EFE6;overflow:hidden">
-        <div style="max-width:1280px;margin:0 auto;padding:34px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:40px">
+    <div class="home-category-band">
+        <div class="home-category-band-inner">
             <span>Femmes</span>
             <span>Hommes</span>
             <span>Enfants</span>
@@ -66,56 +67,50 @@ foreach ($categories as $categorie) {
     </div>
 
     <!-- QUATRE UNIVERS -->
-    <section style="max-width:1280px;margin:0 auto;padding:112px 40px 40px">
+    <section class="home-univers">
 
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:56px">
-            <h2 style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:52px;letter-spacing:-.02em;line-height:1.08">
-                Quatre façons<br>de s'habiller.
-            </h2>
+        <div class="home-section-heading">
+            <h2>Quatre façons<br>de s'habiller.</h2>
 
-            <p style="margin:0;max-width:380px;color:#4A433A">
+            <p>
                 Chaque univers a sa collection, ses coupes et ses nouveautés de la saison.
             </p>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:28px;align-items:start">
+        <div class="home-univers-grid">
 
             <a href="<?= isset($categoriesParNom['femmes']) ? '/categorie/'.(int)$categoriesParNom['femmes']['id'] : '/produits' ?>"
-               style="display:flex;flex-direction:column;gap:14px">
-                <img src="/assets/images/women-01.jpg" alt="Femmes"
-                     style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0">
-                <span style="display:flex;justify-content:space-between;align-items:baseline">
-                    <span style="font-family:'Fraunces',Georgia,serif;font-size:28px">Femmes</span>
-                    <span style="font-size:13px;color:#6B6358">01</span>
+               class="home-univers-card">
+                <img src="/assets/images/women-01.jpg" alt="Femmes">
+                <span class="home-univers-caption">
+                    <span>Femmes</span>
+                    <span>01</span>
                 </span>
             </a>
 
             <a href="<?= isset($categoriesParNom['hommes']) ? '/categorie/'.(int)$categoriesParNom['hommes']['id'] : '/produits' ?>"
-               style="display:flex;flex-direction:column;gap:14px;margin-top:56px">
-                <img src="/assets/images/men-02.jpg" alt="Hommes"
-                     style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0">
-                <span style="display:flex;justify-content:space-between;align-items:baseline">
-                    <span style="font-family:'Fraunces',Georgia,serif;font-size:28px">Hommes</span>
-                    <span style="font-size:13px;color:#6B6358">02</span>
+               class="home-univers-card home-univers-offset">
+                <img src="/assets/images/men-02.jpg" alt="Hommes">
+                <span class="home-univers-caption">
+                    <span>Hommes</span>
+                    <span>02</span>
                 </span>
             </a>
 
             <a href="<?= isset($categoriesParNom['enfants']) ? '/categorie/'.(int)$categoriesParNom['enfants']['id'] : '/produits' ?>"
-               style="display:flex;flex-direction:column;gap:14px">
-                <img src="/assets/images/kid-01.jpg" alt="Enfants"
-                     style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0">
-                <span style="display:flex;justify-content:space-between;align-items:baseline">
-                    <span style="font-family:'Fraunces',Georgia,serif;font-size:28px">Enfants</span>
-                    <span style="font-size:13px;color:#6B6358">03</span>
+               class="home-univers-card">
+                <img src="/assets/images/kid-01.jpg" alt="Enfants">
+                <span class="home-univers-caption">
+                    <span>Enfants</span>
+                    <span>03</span>
                 </span>
             </a>
 
-            <a href="/produits" style="display:flex;flex-direction:column;gap:14px;margin-top:56px">
-                <img src="/assets/images/baner-right-image-04.jpg" alt="Accessoires"
-                     style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0">
-                <span style="display:flex;justify-content:space-between;align-items:baseline">
-                    <span style="font-family:'Fraunces',Georgia,serif;font-size:28px">Accessoires</span>
-                    <span style="font-size:13px;color:#6B6358">04</span>
+            <a href="/produits" class="home-univers-card home-univers-offset">
+                <img src="/assets/images/baner-right-image-04.jpg" alt="Accessoires">
+                <span class="home-univers-caption">
+                    <span>Accessoires</span>
+                    <span>04</span>
                 </span>
             </a>
 
@@ -123,28 +118,26 @@ foreach ($categories as $categorie) {
     </section>
 
     <!-- NOUVEAUTES -->
-    <section id="nouveautes" style="max-width:1280px;margin:0 auto;padding:96px 40px 40px">
+    <section id="nouveautes" class="home-new-products">
 
-        <h2 style="margin:0 0 56px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:52px;letter-spacing:-.02em">
-            Les nouveautés
-        </h2>
+        <h2 class="home-main-title">Les nouveautés</h2>
 
         <?php foreach ($categories as $categorie): ?>
 
             <div id="<?= strtolower(htmlspecialchars($categorie['nom'])) ?>"
-                 style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;padding:40px 0;border-top:1.5px solid #1F1B16">
+                 class="home-product-category">
 
-                <div style="display:flex;flex-direction:column;gap:14px">
-                    <h3 style="margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:40px">
+                <div class="home-product-category-intro">
+                    <h3>
                         <?= htmlspecialchars($categorie['nom']) ?>
                     </h3>
 
-                    <p style="margin:0;color:#4A433A;font-size:15px">
+                    <p>
                         <?= htmlspecialchars($categorie['description'] ?? '') ?>
                     </p>
 
                     <a href="/categorie/<?= (int)$categorie['id'] ?>"
-                       style="font-weight:700;border-bottom:2px solid #1F1B16;align-self:flex-start;padding:6px 0;font-size:14px">
+                       class="home-text-link">
                         Tout voir
                     </a>
                 </div>
@@ -152,21 +145,21 @@ foreach ($categories as $categorie) {
                 <?php foreach (($nouveautes[$categorie['id']] ?? []) as $produit): ?>
 
                     <a href="/produit/<?= (int)$produit['id'] ?>"
-                       style="display:flex;flex-direction:column;gap:10px">
+                       class="home-product-card">
 
                         <img src="/<?= htmlspecialchars(ltrim($produit['photo'], '/')) ?>"
-                             alt="<?= htmlspecialchars($produit['nom']) ?>"
-                             style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px">
+                             alt="<?= htmlspecialchars($produit['nom']) ?>">
 
-                        <span style="display:flex;justify-content:space-between;gap:12px">
-                            <span style="font-family:'Fraunces',Georgia,serif;font-size:20px">
+                        <span class="home-product-info">
+                            <span class="home-product-name">
                                 <?= htmlspecialchars($produit['nom']) ?>
                             </span>
 
-                            <span style="font-weight:700;white-space:nowrap">
+                            <span class="home-product-price">
                                 $<?= number_format((float)$produit['prix'], 2, '.', '') ?>
                             </span>
                         </span>
+
                     </a>
 
                 <?php endforeach; ?>
@@ -178,62 +171,64 @@ foreach ($categories as $categorie) {
     </section>
 
     <!-- MAROQUINERIE -->
-    <section style="max-width:1280px;margin:0 auto;padding:72px 40px">
+    <section class="home-leather-section">
 
-        <div style="background:#4F5B3A;color:#F5EFE6;border-radius:28px;padding:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:48px;align-items:center">
+        <div class="home-leather-content">
 
-            <div style="display:flex;flex-direction:column;gap:22px">
-                <span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#E9C9A8">
+            <div class="home-leather-text">
+                <span class="home-leather-eyebrow">
                     Maroquinerie
                 </span>
 
-                <h2 style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:52px;line-height:1.08;letter-spacing:-.02em">
+                <h2>
                     Sacs en cuir, <em>nouvelle collection.</em>
                 </h2>
 
-                <p style="margin:0;max-width:420px;font-size:17px">
+                <p>
                     Plus de 304 produits, des modèles différents pour chaque occasion, du quotidien à la soirée.
                 </p>
 
-                <a href="/produits"
-                   style="align-self:flex-start;background:#F5EFE6;color:#1F1B16;border-radius:999px;padding:15px 30px;font-weight:700">
+                <a href="/produits" class="home-button-light">
                     Découvrir
                 </a>
             </div>
 
-            <div style="display:flex;gap:20px">
-                <img src="/assets/images/explore-image-01.jpg" alt="Sac matelassé"
-                     style="flex:1;min-width:0;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0">
+            <div class="home-leather-images">
+                <img src="/assets/images/explore-image-01.jpg"
+                     alt="Sac matelassé">
 
-                <img src="/assets/images/explore-image-02.jpg" alt="Collection maroquinerie"
-                     style="flex:1;min-width:0;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0;margin-top:48px">
+                <img src="/assets/images/explore-image-02.jpg"
+                     alt="Collection maroquinerie">
             </div>
 
         </div>
     </section>
 
     <!-- NEWSLETTER -->
-    <section style="max-width:1280px;margin:0 auto;padding:40px 40px 112px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px">
+    <section class="home-newsletter">
 
-        <h2 style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-.025em;max-width:760px">
-            Abonnez-vous et recevez <em style="color:#B4472B">30 % de réduction.</em>
+        <h2>
+            Abonnez-vous et recevez <em>30 % de réduction.</em>
         </h2>
 
-        <p style="margin:0;color:#4A433A;max-width:460px">
+        <p>
             Une lettre de temps en temps : nouveautés, ventes privées et coulisses de la boutique.
         </p>
 
-        <form style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%;max-width:560px">
-            <label for="mail-a" style="position:absolute;left:-9999px">Adresse e-mail</label>
+        <form class="home-newsletter-form">
+            <label for="mail-a" class="home-visually-hidden">
+                Adresse e-mail
+            </label>
 
-            <input id="mail-a" type="email" placeholder="votre@email.com"
-                   style="flex:1 1 280px;min-width:0;height:56px;box-sizing:border-box;border:1.5px solid #1F1B16;border-radius:999px;background:transparent;padding:0 24px;font:inherit;font-size:16px;color:#1F1B16">
+            <input id="mail-a"
+                   type="email"
+                   placeholder="votre@email.com">
 
-            <button type="button"
-                    style="height:56px;background:#1F1B16;color:#F5EFE6;border:0;border-radius:999px;padding:0 32px;font:inherit;font-weight:700;font-size:16px;cursor:pointer">
+            <button type="button">
                 Je m'abonne
             </button>
         </form>
+
     </section>
 
 </div>

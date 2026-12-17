@@ -411,3 +411,589 @@ a:hover {
         padding: 40px 20px;
     }
 }
+
+
+/* =========================================
+   HOMEPAGE
+========================================= */
+
+.home-page {
+    background: #F5EFE6;
+    color: #1F1B16;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.home-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HERO */
+
+.home-hero {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 40px 96px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+    gap: 48px;
+    align-items: center;
+}
+
+.home-hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.home-eyebrow {
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #B4472B;
+    font-weight: 700;
+}
+
+.home-hero h1 {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -.025em;
+}
+
+.home-hero h1 em,
+.home-newsletter h2 em {
+    color: #B4472B;
+    font-weight: 400;
+}
+
+.home-hero-description {
+    margin: 0;
+    font-size: 19px;
+    max-width: 460px;
+    color: #4A433A;
+}
+
+.home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    align-items: center;
+}
+
+.home-button-primary {
+    background: #B4472B;
+    color: #fff !important;
+    border-radius: 999px;
+    padding: 16px 32px;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.home-text-link {
+    font-weight: 700;
+    border-bottom: 2px solid #1F1B16;
+    align-self: flex-start;
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+/* HERO IMAGES */
+
+.home-hero-images {
+    position: relative;
+    height: 640px;
+    min-width: 0;
+}
+
+.home-hero-main-image {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 68%;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 999px 999px 0 0;
+}
+
+.home-hero-round-image {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 230px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid #F5EFE6;
+}
+
+.home-hero-floating-image {
+    position: absolute;
+    left: 6%;
+    top: 40px;
+    width: 150px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.home-hero-sticker {
+    position: absolute;
+    right: 0;
+    bottom: 34px;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    background: #B4472B;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.15;
+    padding: 12px;
+    box-sizing: border-box;
+    transform: rotate(-10deg);
+}
+
+/* BANDEAU CATEGORIES */
+
+.home-category-band {
+    background: #4F5B3A;
+    color: #F5EFE6;
+    overflow: hidden;
+}
+
+.home-category-band-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 34px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 40px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 40px;
+}
+
+/* QUATRE UNIVERS */
+
+.home-univers {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 112px 40px 40px;
+}
+
+.home-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px 40px;
+    margin-bottom: 56px;
+}
+
+.home-section-heading h2,
+.home-main-title {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: 52px;
+    letter-spacing: -.02em;
+    line-height: 1.08;
+}
+
+.home-section-heading p {
+    margin: 0;
+    max-width: 380px;
+    color: #4A433A;
+}
+
+.home-univers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 28px;
+    align-items: start;
+}
+
+.home-univers-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.home-univers-offset {
+    margin-top: 56px;
+}
+
+.home-univers-card img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 999px 999px 0 0;
+}
+
+.home-univers-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.home-univers-caption span:first-child {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 28px;
+}
+
+.home-univers-caption span:last-child {
+    font-size: 13px;
+    color: #6B6358;
+}
+
+/* NOUVEAUTES */
+
+.home-new-products {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 96px 40px 40px;
+}
+
+.home-main-title {
+    margin-bottom: 56px;
+}
+
+.home-product-category {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 24px;
+    padding: 40px 0;
+    border-top: 1.5px solid #1F1B16;
+}
+
+.home-product-category-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.home-product-category-intro h3 {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 40px;
+}
+
+.home-product-category-intro p {
+    margin: 0;
+    color: #4A433A;
+    font-size: 15px;
+}
+
+.home-product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.home-product-card img {
+    width: 100%;
+    aspect-ratio: 370 / 390;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.home-product-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.home-product-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 20px;
+}
+
+.home-product-price {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* MAROQUINERIE */
+
+.home-leather-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 72px 40px;
+}
+
+.home-leather-content {
+    background: #4F5B3A;
+    color: #F5EFE6;
+    border-radius: 28px;
+    padding: 56px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+    gap: 48px;
+    align-items: center;
+}
+
+.home-leather-text {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.home-leather-eyebrow {
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #E9C9A8;
+}
+
+.home-leather-text h2 {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 1.08;
+    letter-spacing: -.02em;
+}
+
+.home-leather-text p {
+    margin: 0;
+    max-width: 420px;
+    font-size: 17px;
+}
+
+.home-button-light {
+    align-self: flex-start;
+    background: #F5EFE6;
+    color: #1F1B16 !important;
+    border-radius: 999px;
+    padding: 15px 30px;
+    font-weight: 700;
+}
+
+.home-leather-images {
+    display: flex;
+    gap: 20px;
+}
+
+.home-leather-images img {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 999px 999px 0 0;
+}
+
+.home-leather-images img:last-child {
+    margin-top: 48px;
+}
+
+/* NEWSLETTER */
+
+.home-newsletter {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 40px 112px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.home-newsletter h2 {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -.025em;
+    max-width: 760px;
+}
+
+.home-newsletter p {
+    margin: 0;
+    color: #4A433A;
+    max-width: 460px;
+}
+
+.home-newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+    max-width: 560px;
+}
+
+.home-newsletter-form input {
+    flex: 1 1 280px;
+    min-width: 0;
+    height: 56px;
+    box-sizing: border-box;
+    border: 1.5px solid #1F1B16;
+    border-radius: 999px;
+    background: transparent;
+    padding: 0 24px;
+    font: inherit;
+    font-size: 16px;
+    color: #1F1B16;
+}
+
+.home-newsletter-form button {
+    height: 56px;
+    background: #1F1B16;
+    color: #F5EFE6;
+    border: 0;
+    border-radius: 999px;
+    padding: 0 32px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.home-visually-hidden {
+    position: absolute;
+    left: -9999px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .home-hero {
+        padding: 40px 20px 64px;
+        grid-template-columns: 1fr;
+    }
+
+    .home-hero-images {
+        height: 480px;
+    }
+
+    .home-hero-main-image {
+        height: 440px;
+    }
+
+    .home-hero-round-image {
+        width: 170px;
+        height: 170px;
+    }
+
+    .home-hero-floating-image {
+        width: 115px;
+        height: 150px;
+    }
+
+    .home-hero-sticker {
+        width: 105px;
+        height: 105px;
+        font-size: 16px;
+    }
+
+    .home-category-band-inner {
+        padding: 28px 20px;
+        font-size: 30px;
+    }
+
+    .home-univers,
+    .home-new-products {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .home-section-heading h2,
+    .home-main-title {
+        font-size: 42px;
+    }
+
+    .home-univers-offset {
+        margin-top: 0;
+    }
+
+    .home-product-category {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-product-category-intro {
+        grid-column: 1 / -1;
+    }
+
+    .home-leather-section {
+        padding: 48px 20px;
+    }
+
+    .home-leather-content {
+        padding: 32px 24px;
+        grid-template-columns: 1fr;
+    }
+
+    .home-leather-text h2 {
+        font-size: 42px;
+    }
+
+    .home-newsletter {
+        padding: 40px 20px 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-hero-images {
+        height: 390px;
+    }
+
+    .home-hero-main-image {
+        height: 360px;
+    }
+
+    .home-hero-round-image {
+        width: 130px;
+        height: 130px;
+    }
+
+    .home-hero-floating-image {
+        width: 90px;
+        height: 120px;
+    }
+
+    .home-category-band-inner {
+        font-size: 25px;
+        gap: 12px 24px;
+    }
+
+    .home-product-category {
+        grid-template-columns: 1fr;
+    }
+
+    .home-product-category-intro {
+        grid-column: auto;
+    }
+
+    .home-leather-content {
+        padding: 28px 18px;
+    }
+
+    .home-leather-images {
+        gap: 12px;
+    }
+
+    .home-newsletter-form {
+        flex-direction: column;
+    }
+
+    .home-newsletter-form input,
+    .home-newsletter-form button {
+        width: 100%;
+        flex: auto;
+    }
+}
