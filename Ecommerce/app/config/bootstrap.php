@@ -39,6 +39,7 @@ $config = require __DIR__ . '/config.php';
  * of a services container by registering classes to the Engine class.
  */ 
 require __DIR__ . '/services.php';
+require_once(__DIR__ . '/helpers.php');
 
 // Whip out the ol' router and we'll pass that to the routes file
 $router = $app->router();

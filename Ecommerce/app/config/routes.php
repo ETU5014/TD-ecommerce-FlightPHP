@@ -1,65 +1,81 @@
+
 <?php
 
-use app\controllers\CooperativeController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
+
+// Charger les modèles
+require_once __DIR__ . '/../models/CategorieModel.php';
+require_once __DIR__ . '/../models/ProduitsModel.php';
+
+// Charger les contrôleurs
+require_once __DIR__ . '/../controllers/HomeController.php';
+require_once __DIR__ . '/../controllers/ProduitsController.php';
 
 /** @var Router $router */
 /** @var Engine $app */
 
 $router->group('', function (Router $router) use ($app) {
 
-    // Interventions
+    // Page d'accueil
     $router->get('/', function () use ($app) {
-        (new CooperativeController($app))->afficherInterventions();
+        $db = $app->db();
+
+        $categorieModel = new CategorieModel($db);
+        $produitsModel = new ProduitsModel($db);
+
+        $controller = new HomeController(
+            $categorieModel,
+            $produitsModel
+        );
+
+        $controller->index();
     });
 
-    $router->get('/interventions', function () use ($app) {
-        (new CooperativeController($app))->afficherInterventions();
+    // Tous les produits
+    $router->get('/produits', function () use ($app) {
+        $db = $app->db();
+
+        $categorieModel = new CategorieModel($db);
+        $produitsModel = new ProduitsModel($db);
+
+        $controller = new ProduitsController(
+            $categorieModel,
+            $produitsModel
+        );
+
+        $controller->index();
     });
 
-    $router->post('/enregistrer-intervention', function () use ($app) {
-        (new CooperativeController($app))->enregistrerIntervention();
+    // Produits d'une catégorie
+    $router->get('/categorie/@id', function ($id) use ($app) {
+        $db = $app->db();
+
+        $categorieModel = new CategorieModel($db);
+        $produitsModel = new ProduitsModel($db);
+
+        $controller = new ProduitsController(
+            $categorieModel,
+            $produitsModel
+        );
+
+        $controller->parCategorie($id);
     });
 
-    // Activités journalières
-    $router->get('/journalier', function () use ($app) {
-        (new CooperativeController($app))->afficherJournalier();
-    });
+    // Fiche d'un produit
+    $router->get('/produit/@id', function ($id) use ($app) {
+        $db = $app->db();
 
-    // Salaires
-    $router->get('/salaires', function () use ($app) {
-        (new CooperativeController($app))->afficherSalaires();
-    });
+        $categorieModel = new CategorieModel($db);
+        $produitsModel = new ProduitsModel($db);
 
-    // Paramètres de salaire
-    $router->get('/parametres', function () use ($app) {
-        (new CooperativeController($app))->afficherParametres();
-    });
+        $controller = new ProduitsController(
+            $categorieModel,
+            $produitsModel
+        );
 
-    $router->post('/parametres', function () use ($app) {
-        (new CooperativeController($app))->enregistrerParametres();
-    });
-
-        // Historique des interventions
-    $router->get('/liste-interventions', function () use ($app) {
-        (new CooperativeController($app))->afficherListeInterventions();
-    });
-
-    // Disponibilité des tracteurs
-    $router->get('/disponibilite', function () use ($app) {
-        (new CooperativeController($app))->afficherDisponibilite();
-    });
-
-    // Bénéfices
-    $router->get('/benefices', function () use ($app) {
-        (new CooperativeController($app))->afficherBenefices();
-    });
-
-    // Bilan mensuel
-    $router->get('/bilan-mensuel', function () use ($app) {
-        (new CooperativeController($app))->afficherBilanMensuel();
+        $controller->fiche($id);
     });
 
 }, [SecurityHeadersMiddleware::class]);

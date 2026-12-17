@@ -77,7 +77,7 @@ return [
 	// ],
 
 	'database' => [
-    'file_path' => __DIR__ . $ds . '..' . $ds . '..' . $ds . 'database' . $ds . 'cooperative.sqlite',
+    'file_path' => __DIR__ . $ds . '..' . $ds . '..' . $ds . 'database' . $ds . 'shop.db',
 	],
 
 	// Google OAuth Credentials

@@ -1,149 +1,77 @@
+
 <?php
-namespace app\controllers;
 
-use flight\Engine;
-use app\models\CooperativeModel;
+class ProduitsController
+{
+    private $categorieModel;
+    private $produitsModel;
 
-    class CooperativeController {
-
-        private $app;
-        private $model;
-
-        public function __construct(Engine $app) {
-            $this->app = $app;
-            $this->model = new CooperativeModel($app->db());
+    public function __construct($categorieModel, $produitsModel)
+    {
+        $this->categorieModel = $categorieModel;
+        $this->produitsModel = $produitsModel;
     }
 
-    // Page des interventions
-    public function afficherInterventions() {
-        $tracteurs = $this->model->getTracteurs();
-        $chauffeurs = $this->model->getChauffeurs();
-        $parcelles = $this->model->getParcelles();
+    // Display all products
+    public function index()
+    {
+        $categories = $this->categorieModel->listeCategories();
+        $produits = $this->produitsModel->tousLesProduits();
 
-        $this->app->render('interventions', [
-            'tracteurs' => $tracteurs,
-            'chauffeurs' => $chauffeurs,
-            'parcelles' => $parcelles
+        page('produits', [
+            'titre' => 'Tous les produits',
+            'categories' => $categories,
+            'produits' => $produits,
+            'active' => null,
+            'nomCategorie' => 'Tous les produits'
         ]);
     }
 
-        // Afficher la liste des interventions enregistrées
-    public function afficherListeInterventions() {
-        $interventions = $this->model->getListeInterventions();
+    // Display products from a category
+    public function parCategorie($id)
+    {
+        $categorie = $this->categorieModel->trouverCategorie($id);
 
-        $this->app->render('liste-interventions', [
-            'interventions' => $interventions
-        ]);
-    }
-
-    // Enregistrer une intervention
-    public function enregistrerIntervention() {
-        $donnees = $this->app->request()->data->getData();
-    
-        try {
-            $this->model->ajouterIntervention($donnees);
-    
-            $this->app->redirect('/liste-interventions?success=1');
-        } catch (\Exception $e) {
-            $this->app->redirect('/interventions?error=1');
-        }
-    }
-
-    // Consulter les activités d'une journée
-    public function afficherJournalier() {
-        $donnees = $this->app->request()->query->getData();
-
-        $activites = [];
-        $rentables = [];
-        $jour = '';
-
-        if (isset($donnees['jour']) && $donnees['jour'] != '') {
-            $jour = $donnees['jour'];
-            $activites = $this->model->getActivitesJour($jour);
-            $rentables = $this->model->getInterventionsRentables($jour);
+        if (!$categorie) {
+            Flight::notFound();
+            return;
         }
 
-        $this->app->render('journalier', [
-            'jour' => $jour,
-            'activites' => $activites,
-            'rentables' => $rentables
+        $categories = $this->categorieModel->listeCategories();
+        $produits = $this->produitsModel->produitsParCategorie($id);
+
+        page('produits', [
+            'titre' => $categorie['nom'],
+            'categories' => $categories,
+            'produits' => $produits,
+            'active' => (int) $id,
+            'nomCategorie' => $categorie['nom']
         ]);
     }
 
-    // Consulter les salaires
-    public function afficherSalaires() {
-        $donnees = $this->app->request()->query->getData();
+    // Display one product
+    public function fiche($id)
+    {
+        $produit = $this->produitsModel->ficheProduit($id);
 
-        $salaires = [];
-        $jour = '';
-
-        if (isset($donnees['jour']) && $donnees['jour'] != '') {
-            $jour = $donnees['jour'];
-            $salaires = $this->model->getSalairesJour($jour);
+        if (!$produit) {
+            Flight::notFound();
+            return;
         }
 
-        $this->app->render('salaires', [
-            'jour' => $jour,
-            'salaires' => $salaires
+        $categories = $this->categorieModel->listeCategories();
+
+        $autres = $this->produitsModel->produitsSimilaires(
+            $id,
+            $produit['categorie_id'],
+            3
+        );
+
+        page('fiche', [
+            'titre' => $produit['nom'],
+            'categories' => $categories,
+            'produit' => $produit,
+            'autres' => $autres
         ]);
     }
-
-    // Afficher les paramètres
-    public function afficherParametres() {
-        $this->app->render('parametres');
-    }
-
-    // Enregistrer les nouveaux pourcentages
-    public function enregistrerParametres() {
-        $donnees = $this->app->request()->data->getData();
-
-        try {
-            $this->model->ajouterParametres($donnees);
-            $this->app->redirect('/parametres?success=1');
-        } catch (\Exception $e) {
-            $this->app->redirect('/parametres?error=1');
-        }
-    }
-
-    // Afficher la disponibilité des tracteurs
-    public function afficherDisponibilite() {
-        $donnees = $this->app->request()->query->getData();
-
-        $date = $donnees['date'] ?? '';
-        $tracteurs = [];
-
-        if ($date != '') {
-            $tracteurs = $this->model->getDisponibiliteTracteurs($date);
-        }
-
-        $this->app->render('disponibilite', [
-            'date' => $date,
-            'tracteurs' => $tracteurs
-        ]);
-    }
-
-    // Afficher les bénéfices
-    public function afficherBenefices() {
-        $tracteurs = $this->model->getBeneficesTracteurs();
-        $jours = $this->model->getBeneficesJours();
-
-        $this->app->render('benefices', [
-            'tracteurs' => $tracteurs,
-            'jours' => $jours
-        ]);
-    }
-
-    // Afficher le bilan mensuel
-    public function afficherBilanMensuel() {
-        $donnees = $this->app->request()->query->getData();
-    
-        $mois = $donnees['mois'] ?? date('Y-m');
-        $bilan = $this->model->getBilanMensuel($mois);
-    
-        $this->app->render('bilan-mensuel', [
-            'mois' => $mois,
-            'bilan' => $bilan
-        ]);
-    }
-
 }
