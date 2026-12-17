@@ -10,19 +10,19 @@
 
 | Champ | Valeur |
 |---|---|
-| Promotion / groupe | |
-| Date du TD | |
-| Dépôt Git (URL) | https://... |
+| Promotion / groupe | DSP6 / ETU5014-ETU5025|
+| Date du TD | 17/12/26|
+| Dépôt Git (URL) | https://github.com/ETU5014/TD-ecommerce-FlightPHP.git|
 | Branche rendue | `main` |
 | Dernier commit rendu (hash) | |
-| Lien vers le dépôt public ou accès donné à l'enseignant | |
+| Lien vers le dépôt public ou accès donné à l'enseignant | https://github.com/ETU5014/TD-ecommerce-FlightPHP|
 
 ### Membres du groupe
 
 | N° | Nom | Prénom | Numéro d'étudiant | E-mail | Identifiant Git (pseudo et e-mail des commits) |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
+| 1 | ANDRIANARINIAVO| Tojotiana Idéalinirina|ETU005014 | idealrdideal@gmai.com| ETU5014 / idealrdideal@gmai.com|
+| 2 | DESY-Tam| Martelin| ETU005025| desytammartelin@gmai.com| desytammartelin-cell / desytammartelin@gmail.com|
 
 > L'identifiant Git doit correspondre aux auteurs des commits (`git config user.name` et `git config user.email`). Chaque membre fait ses propres commits depuis son compte.
 
@@ -34,9 +34,9 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
-| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | | | | |
-| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | | | | |
-| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | | | | |
+| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | ETU5025| IA| fait| Test|
+| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | ETU5025| | fait| MVC|
+| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | ETU5025| IA| en cours| MVC|
 | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | | |
 
 ---
