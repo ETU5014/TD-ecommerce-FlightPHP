@@ -47,7 +47,12 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 
 | Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat (OK, partiel, bloqué) |
 |---|---|---|---|---|---|---|---|---|
+<<<<<<< HEAD
 | | | | | | | | | |
+=======
+| *Exemple* 17/12/2026 | 08:30 | 09:10 | Prénom NOM | 1 | Création de `categorie`, fonction `liste_categories()`, menu et 
+| 17/12/2026 | 09:30 | 10:10 | Martelin DESY-Tam | 1 | Intégration de la page d'accueil Hexashop dans FlightPHP MVC. Affichage des catégories et des nouveautés depuis SQLite. Reproduction des sections Hero, catégories, nouveautés, maroquinerie et newsletter. Séparation du HTML/PHP et du CSS. | home.php,styles.css | ' Mise en jour Home' | OK |
+>>>>>>> ab7278b (JOURNAL)
 | | | | | | | | | |
 | | | | | | | | | |
 | 17/12/2026 | 11:20| 11:37 | Ideal | 1 | Création de la fiche produit dynamique : affichage des informations du produit, de sa catégorie et des produits similaires. Ajout de la gestion de quantité avec les boutons + et − et du calcul automatique du prix total. Correction de la politique CSP pour permettre le chargement du fichier JavaScript externe. | `app/models/ProduitsModel.php`, `app/controllers/ProduitsController.php`, `app/views/fiche.php`, `public/js/fiche.js`, `app/middlewares/SecurityHeadersMiddleware.php` | Hash du commit à compléter | OK |
@@ -61,20 +66,38 @@ Un bloc par prompt. Copier le modèle.
 
 ### Prompt n° 1
 
-- **Date et heure :**
-- **Auteur :** Prénom NOM
-- **Outil et modèle :** (exemple : Claude Sonnet, ChatGPT, GitHub Copilot)
-- **Étape concernée :**
+- **17/12/2026 – 09:48 :**
+- **Martelin: DESY Tam** Prénom NOM
+- **ChatGPT-Gemini :** (exemple : Claude Sonnet, ChatGPT, GitHub Copilot)
+- **Mise en jour Home,MVC :**
 - **Objectif visé :**
 
 **Prompt envoyé :**
 
 ```text
-(coller ici le prompt complet)
+Can you tell me what's wrong with this MVC structure,tell me what's wrong and I will just modify my existing MVC ?Is this problem of routes ?
 ```
 
 **Réponse de l'IA (résumé en 2 à 5 lignes) :**
+L'IA a proposé une organisation du code selon l'architecture MVC de FlightPHP. Elle a présenté les modèles, contrôleurs, routes et vues nécessaires à la gestion des catégories et des produits avec SQLite, en précisant les emplacements des fichiers.
+> ...
 
+### Prompt n° 2
+
+- **17/12/2026 – 09:48 :**
+- **Martelin: DESY Tam** Prénom NOM
+- **ChatGPT-Gemini :** (exemple : Claude Sonnet, ChatGPT, GitHub Copilot)
+- **Mise en jour Home,MVC :**
+- **Objectif visé :**
+
+**Prompt envoyé :**
+
+```text
+Why did you propose me CategireModel and ProduitsModels istead of just ProduitsModels,,what the difference ?
+```
+
+**Réponse de l'IA (résumé en 2 à 5 lignes) :**
+L'IA a expliqué que CategorieModel gère les données de la table categorie, tandis que ProduitsModel gère les données de la table produit. Elle a également expliqué leur relation avec la clé étrangère categorie_id.
 > ...
 
 **Utilisation de la réponse :** `utilisée telle quelle` / `utilisée après modification` / `rejetée`
