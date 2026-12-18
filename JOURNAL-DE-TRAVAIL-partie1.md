@@ -222,10 +222,10 @@ git shortlog -sne --all
 
 | Étape | Terminé (oui, partiel, non) | Reste à faire ou limites connues |
 |---|---|---|
-| 0 | | |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 0 | Oui | |
+| 1 | Oui | |
+| 2 | Oui | |
+| 3 | Oui | limites connues |
 
 ---
 
